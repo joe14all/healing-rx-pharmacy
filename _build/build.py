@@ -127,11 +127,11 @@ CTA = f"""<section class="section"><div class="container"><div class="cta-band">
 # ---------------- FAQ data (shared by home snippet + faq page + schema) ----------------
 FAQS = [
     ("How do I transfer my prescriptions to Healing Rx Pharmacy?",
-     "Fill out our online transfer form or call us with your name, date of birth and your current pharmacy's name and phone number. We contact your old pharmacy and handle the rest. You don't need to call them yourself."),
-    ("Can I request a refill online?",
-     "Yes. Use our refill request form with your prescription (Rx) number from the label. We'll prepare it and contact you if anything needs attention, such as a renewal from your doctor."),
+     "Call us or stop by with your name, date of birth and your current pharmacy's name and phone number. We contact your old pharmacy and handle the rest. You don't need to call them yourself."),
+    ("How do I refill a prescription?",
+     "Call us at (805) 914-5157 with the prescription (Rx) number from your label, or stop by the pharmacy. We'll prepare it and let you know if anything needs attention, such as a renewal from your doctor."),
     ("What if I have no refills left?",
-     "Submit the refill request anyway or call us. We'll contact your doctor's office to request a new prescription and let you know when it's ready."),
+     "Call us anyway. We'll contact your doctor's office to request a new prescription and let you know when it's ready."),
     ("Do you accept my insurance?",
      "We accept most insurance plans, plus Medi-Cal and Medicare. No insurance? Ask about our discounted cash prices. Bring your insurance card on your first visit, or call us to confirm your coverage."),
     ("Do you deliver?",
@@ -200,7 +200,7 @@ home = f"""<section class="hero"><div class="container">
 </div></section>
 
 <section class="quick" aria-label="Quick actions"><div class="container"><div class="quick-grid">
-  <a href="refill.html"><span class="ico">💊</span><strong>Refill a prescription</strong><span>Send us your Rx number and we'll get it ready.</span></a>
+  <a href="refill.html"><span class="ico">💊</span><strong>Refill a prescription</strong><span>Call with your Rx number and we'll get it ready.</span></a>
   <a href="transfer.html"><span class="ico">🔁</span><strong>Easy transfer</strong><span>We contact your old pharmacy for you.</span></a>
   <a href="services.html#delivery"><span class="ico">🚚</span><strong>Delivery</strong><span>Prescriptions brought to your door.</span></a>
   <a href="services.html#curbside"><span class="ico">🚗</span><strong>Curbside pickup</strong><span>Call when you arrive. We'll bring it out.</span></a>
@@ -261,7 +261,7 @@ home = f"""<section class="hero"><div class="container">
   <div class="card">
     <h3>Switching is easy: 3 steps</h3>
     <ol class="steps" style="margin-top:18px">
-      <li><strong>Tell us your old pharmacy</strong><span>Use the online form or give us a call.</span></li>
+      <li><strong>Tell us your old pharmacy</strong><span>Give us a call or stop by.</span></li>
       <li><strong>We do the paperwork</strong><span>We request your prescriptions and history.</span></li>
       <li><strong>Pick up at Healing Rx</strong><span>We'll let you know when they're ready.</span></li>
     </ol>
@@ -331,94 +331,60 @@ page("services.html",
      ld(svc_ld) + crumbs("Services", "services.html"))
 
 # ================= REFILL =================
-refill = page_hero("Refill a Prescription", "Request a refill", "Send us your prescription number and we'll have it ready. We'll call you if anything needs attention.") + f"""
+refill = page_hero("Refill a Prescription", "Refill your prescription", "Call us with your prescription number and we'll have it ready. We'll call you if anything needs attention.") + f"""
 <section class="section"><div class="container grid-2">
-  <form class="form" data-form="Refill request" data-success="Thank you! Your refill request was received. We'll contact you when it's ready or if we need anything." novalidate>
-    <div class="notice warn">⚠️ Running out of a critical medication today? Please <a href="tel:{TEL}">call us</a> instead of using this form.</div>
-    <div class="form-row">
-      <div class="field"><label for="r-name">Full name <span class="req">*</span></label><input id="r-name" name="name" required autocomplete="name"></div>
-      <div class="field"><label for="r-dob">Date of birth <span class="req">*</span></label><input id="r-dob" name="date_of_birth" type="date" required></div>
-    </div>
-    <div class="form-row">
-      <div class="field"><label for="r-phone">Phone <span class="req">*</span></label><input id="r-phone" name="phone" type="tel" required autocomplete="tel"></div>
-      <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email"></div>
-    </div>
-    <div class="field"><label>Prescription (Rx) numbers <span class="req">*</span></label>
-      <div class="rx-list"><div class="rx-item"><input name="rx_number_1" inputmode="numeric" placeholder="Rx number" required aria-label="Prescription number 1"></div></div>
-      <button type="button" class="link-btn" data-add-rx>+ Add another prescription</button>
-      <div class="hint">The Rx number is printed on your medication label.</div>
-    </div>
-    <div class="form-row">
-      <div class="field"><label for="r-pickup">Pickup or delivery?</label>
-        <select id="r-pickup" name="pickup_or_delivery"><option>Pickup at the pharmacy</option><option>Delivery (we'll confirm your address)</option><option>Curbside pickup</option></select></div>
-      <div class="field"><label for="r-for">Prescription is for</label>
-        <select id="r-for" name="prescription_for"><option>Myself</option><option>A family member</option><option>My pet</option></select></div>
-    </div>
-    <div class="form-row">
-      <div class="field"><label for="r-when">When do you need it?</label>
-        <select id="r-when" name="needed_by"><option>As soon as possible</option><option>Today</option><option>Tomorrow</option><option>Within the week</option></select></div>
-      <div class="field"><label>How should we contact you?</label>
-        <div class="radio-group"><label><input type="radio" name="contact_pref" value="Phone call" checked> Call</label><label><input type="radio" name="contact_pref" value="Text"> Text</label><label><input type="radio" name="contact_pref" value="Email"> Email</label></div></div>
-    </div>
-    <div class="field"><label for="r-notes">Notes for the pharmacist</label><textarea id="r-notes" name="notes" rows="3" placeholder="e.g. no refills left, change in dose, new insurance…"></textarea></div>
-    <label class="consent"><input type="checkbox" name="consent" required> I consent to {NAME} contacting me about this request. I understand this form is not for emergencies.</label>
-    <button class="btn btn-red" type="submit">Send refill request</button>
-    <div class="form-msg" role="status" aria-live="polite"></div>
-  </form>
+  <div class="call-card">
+    <span class="status" data-status>Checking hours…</span>
+    <h2>Refill by phone. It takes a minute.</h2>
+    <p>Call us and we'll take care of the rest. We'll let you know when it's ready for pickup, curbside or delivery.</p>
+    <a class="btn btn-red call-big" href="tel:{TEL}">📞 Call {PHONE}</a>
+    <p class="call-alt">Or visit us at <a href="{MAPS}" target="_blank" rel="noopener">{STREET}, {CITY}</a></p>
+    <div class="have-ready"><strong>Please have ready:</strong><ul><li>Your name and date of birth</li><li>The Rx number from your medication label</li><li>Pickup, curbside or delivery</li></ul></div>
+  </div>
   <div>
     <h2>How it works</h2>
     <ol class="steps">
-      <li><strong>Send your request</strong><span>Enter your Rx number(s) from your label.</span></li>
+      <li><strong>Call us</strong><span>Give us the Rx number from your label.</span></li>
       <li><strong>We prepare it</strong><span>If you have no refills left, we contact your prescriber for you.</span></li>
-      <li><strong>We let you know</strong><span>You'll get a call, text or email when it's ready for pickup or delivery.</span></li>
+      <li><strong>Pick up or get it delivered</strong><span>Pickup, curbside or delivery, whatever's easiest for you.</span></li>
     </ol>
-    <div class="card"><h3>Pickup hours</h3><table class="hours-table"><tbody data-hours></tbody></table>
-      <p>Please allow a few hours for requests to be processed. Requests sent after closing are handled the next business day.</p></div>
+    <div class="card"><h3>Pharmacy hours</h3><table class="hours-table"><tbody data-hours></tbody></table>
+      <p>Want your medications organized by day and time? Ask about our <a href="bubble-packing.html">bubble packing</a>.</p></div>
   </div>
 </div></section>"""
-page("refill.html", f"Refill a Prescription Online | {NAME} Camarillo",
-     "Request a prescription refill online at Healing Rx Pharmacy in Camarillo, CA. Enter your Rx number and we'll have it ready for pickup or delivery.",
+page("refill.html", f"Refill a Prescription | {NAME} Camarillo, CA",
+     "Refill your prescription at Healing Rx Pharmacy in Camarillo, CA. Call (805) 914-5157 with your Rx number for pickup, curbside or delivery.",
      refill, crumbs("Refill a Prescription", "refill.html"))
 
 # ================= TRANSFER =================
-transfer = page_hero("Transfer", "Transfer your prescriptions to us", "Switching is free and easy. Tell us where your prescriptions are now and we'll do the rest.") + f"""
+transfer = page_hero("Transfer", "Transfer your prescriptions to us", "Switching is free and easy. One call and we'll do the rest.") + f"""
 <section class="section"><div class="container grid-2">
-  <form class="form" data-form="Prescription transfer" data-success="Thank you! We received your transfer request. We'll contact your previous pharmacy and let you know when everything is ready." novalidate>
-    <h2 style="font-size:1.2rem">Your information</h2>
-    <div class="form-row">
-      <div class="field"><label for="t-name">Full name <span class="req">*</span></label><input id="t-name" name="name" required autocomplete="name"></div>
-      <div class="field"><label for="t-dob">Date of birth <span class="req">*</span></label><input id="t-dob" name="date_of_birth" type="date" required></div>
-    </div>
-    <div class="form-row">
-      <div class="field"><label for="t-phone">Phone <span class="req">*</span></label><input id="t-phone" name="phone" type="tel" required autocomplete="tel"></div>
-      <div class="field"><label for="t-email">Email</label><input id="t-email" name="email" type="email" autocomplete="email"></div>
-    </div>
-    <h2 style="font-size:1.2rem;margin-top:10px">Current pharmacy</h2>
-    <div class="form-row">
-      <div class="field"><label for="t-ph">Pharmacy name <span class="req">*</span></label><input id="t-ph" name="current_pharmacy" required></div>
-      <div class="field"><label for="t-php">Pharmacy phone</label><input id="t-php" name="current_pharmacy_phone" type="tel"></div>
-    </div>
-    <div class="field"><label for="t-what">What should we transfer?</label>
-      <select id="t-what" name="transfer_what"><option>All my prescriptions</option><option>Only specific prescriptions (list below)</option></select></div>
-    <div class="field"><label for="t-list">Medications or notes</label><textarea id="t-list" name="notes" rows="3" placeholder="Medication names, or anything we should know"></textarea></div>
-    <div class="field"><label for="t-ins">Insurance</label><input id="t-ins" name="insurance" placeholder="e.g. Medicare Part D, Medi-Cal, Blue Shield…"></div>
-    <label class="consent"><input type="checkbox" name="consent" required> I authorize {NAME} to request the transfer of my prescriptions and medication records from my current pharmacy.</label>
-    <button class="btn btn-red" type="submit">Request transfer</button>
-    <div class="form-msg" role="status" aria-live="polite"></div>
-  </form>
+  <div class="call-card">
+    <span class="status" data-status>Checking hours…</span>
+    <h2>Transfer with one phone call.</h2>
+    <p>Switching is free. Call us and we'll contact your old pharmacy and move everything over. You don't need to call them yourself.</p>
+    <a class="btn btn-red call-big" href="tel:{TEL}">📞 Call {PHONE}</a>
+    <p class="call-alt">Or visit us at <a href="{MAPS}" target="_blank" rel="noopener">{STREET}, {CITY}</a></p>
+    <div class="have-ready"><strong>Please have ready:</strong><ul><li>Your name and date of birth</li><li>Your current pharmacy's name and phone number</li><li>Your insurance card</li></ul></div>
+  </div>
   <div>
     <h2>Why switch to Healing Rx?</h2>
     <ul class="checklist">
       <li>Shorter waits and a pharmacist who knows you</li>
       <li>We handle the transfer. You don't need to call anyone</li>
-      <li>Most insurance accepted, including Medicare Part D and Medi-Cal</li>
-      <li>Local prescription delivery</li>
+      <li>Bubble packing, our specialty, to keep your medications organized</li>
+      <li>Most insurance accepted, plus Medi-Cal and Medicare</li>
+      <li>Delivery and curbside pickup</li>
     </ul>
-    <div class="card" style="margin-top:20px"><h3>Prefer to call?</h3><p>Just give us your name, date of birth and your current pharmacy's name. We'll take it from there.</p><p style="margin-top:12px"><a class="btn btn-blue btn-sm" href="tel:{TEL}">📞 {PHONE}</a></p></div>
+    <ol class="steps" style="margin-top:28px">
+      <li><strong>Call or stop by</strong><span>Tell us where your prescriptions are now.</span></li>
+      <li><strong>We do the paperwork</strong><span>We request your prescriptions and history.</span></li>
+      <li><strong>Pick up at Healing Rx</strong><span>We'll let you know when they're ready.</span></li>
+    </ol>
   </div>
 </div></section>"""
 page("transfer.html", f"Transfer Your Prescription to {NAME} | Camarillo, CA",
-     "Switch pharmacies easily. Transfer your prescriptions to Healing Rx Pharmacy in Camarillo, CA. We contact your old pharmacy for you. Free and fast.",
+     "Switch pharmacies easily. Transfer your prescriptions to Healing Rx Pharmacy in Camarillo, CA with one phone call. We contact your old pharmacy for you. Free and fast.",
      transfer, crumbs("Transfer", "transfer.html"))
 
 # ================= BUBBLE PACKING =================
@@ -493,7 +459,8 @@ contact = page_hero("Contact", "Contact &amp; directions", f"Visit us at {ADDR},
     </div>
     <div class="map-wrap"><iframe src="{EMBED}" title="Map to {NAME}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
-  <form class="form" data-form="Contact message" novalidate>
+  <form class="form" data-form="Contact message" data-success="Thank you! Your message was sent. We'll get back to you soon." novalidate>
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <h2 style="font-size:1.3rem">Send us a message</h2>
     <p style="color:var(--muted)">For general questions, product availability or feedback. Please don't include detailed medical information here.</p>
     <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>

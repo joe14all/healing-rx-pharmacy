@@ -18,10 +18,13 @@ const PHARMACY = {
     5: ["09:30", "17:00"],
     6: null,
   },
-  // Free form backend: create a form at https://formspree.io and paste its
-  // endpoint here (e.g. "https://formspree.io/f/abcdwxyz").
-  // Until then, forms show a "please call us" message instead of sending.
-  formEndpoint: "",
+  // Where the CONTACT form sends. Put EITHER:
+  //   - the pharmacy's email, e.g. "info@healingrx.com"  (free, via FormSubmit.co,
+  //     no account; the first message asks the inbox to click "Activate"), OR
+  //   - a Formspree endpoint, e.g. "https://formspree.io/f/abcdwxyz".
+  // Left empty, the form politely asks visitors to call instead.
+  // (Refill/transfer are phone-only on purpose: no health info goes through the site.)
+  formTo: "",
 };
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -107,7 +110,7 @@ function initRxList() {
   });
 }
 
-/* Forms: send to Formspree (or similar) if configured */
+/* Forms: send via FormSubmit (email) or Formspree (URL) if configured */
 function initForms() {
   document.querySelectorAll("form[data-form]").forEach((form) => {
     const msg = form.querySelector(".form-msg");
@@ -116,9 +119,9 @@ function initForms() {
       msg.className = "form-msg";
       if (!form.reportValidity()) return;
 
-      if (!PHARMACY.formEndpoint) {
+      if (!PHARMACY.formTo) {
         msg.className = "form-msg err";
-        msg.innerHTML = `Online requests are being set up. Please call us at <a href="tel:${PHARMACY.phone.replace(/\D/g, "")}">${PHARMACY.phone}</a>. Thank you!`;
+        msg.innerHTML = `Our online form is being set up. Please call us at <a href="tel:${PHARMACY.phone.replace(/\D/g, "")}">${PHARMACY.phone}</a>. Thank you!`;
         return;
       }
 
@@ -128,9 +131,13 @@ function initForms() {
       btn.textContent = "Sending…";
       try {
         const data = new FormData(form);
-        data.append("_subject", `Website: ${form.dataset.form}`);
-        const res = await fetch(PHARMACY.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-        if (!res.ok) throw new Error();
+        data.append("_subject", `Healing Rx website: ${form.dataset.form}`);
+        const viaEmail = PHARMACY.formTo.includes("@");
+        if (viaEmail) { data.append("_template", "table"); data.append("_captcha", "false"); }
+        const url = viaEmail ? `https://formsubmit.co/ajax/${encodeURIComponent(PHARMACY.formTo)}` : PHARMACY.formTo;
+        const res = await fetch(url, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false || json.success === "false") throw new Error(json.message || "send failed");
         form.reset();
         msg.className = "form-msg ok";
         msg.textContent = form.dataset.success || "Thank you! We received your request and will contact you shortly.";

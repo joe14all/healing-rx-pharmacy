@@ -7,9 +7,10 @@ Open `index.html` in a browser to preview.
 | File | Purpose |
 |---|---|
 | index.html | Home: hero, live "Open now" badge, quick actions, services, map, FAQ |
-| services.html | All services (anchors: #prescriptions #transfers #minor-ailments #vaccines #medscheck #packaging #chronic #otc) |
-| refill.html | Online refill request form |
-| transfer.html | Prescription transfer form |
+| services.html | All services (anchors: #prescriptions #bubble-packing #pets #transfers #minor-ailments #vaccines #medscheck #packaging #chronic #otc) |
+| refill.html | How to refill (call-to-refill page) |
+| transfer.html | How to transfer (call-to-transfer page) |
+| bubble-packing.html | Bubble packing specialty page (key SEO page) |
 | faq.html | FAQ (with Google FAQ structured data) |
 | contact.html | Hours, map, contact form |
 | 404.html, sitemap.xml, robots.txt | Housekeeping / SEO |
@@ -25,13 +26,11 @@ Open `index.html` in a browser to preview.
    pickup, medication reviews, free blood pressure check; most insurance, Medi-Cal, Medicare, cash discount.
 3. **Buy a domain** and replace `https://www.healingrxcamarillo.com` everywhere (it's a placeholder):
    `grep -rl healingrxcamarillo.com . | xargs sed -i '' 's#https://www.healingrxcamarillo.com#https://YOURDOMAIN#g'`
-4. **Turn on the forms.** Create a free form at https://formspree.io (sign up with the pharmacy email),
-   paste the endpoint into `formEndpoint` at the top of `assets/main.js`.
-   Until then, forms politely ask visitors to call.
-   ⚠️ Refill/transfer forms send personal health information (PHI). Under HIPAA the pharmacy should use
-   a form service that will sign a Business Associate Agreement (BAA) (e.g. Jotform's HIPAA-compliant plan; check
-   that any service you pick signs a BAA), deliver to an inbox the pharmacy controls, and enable 2FA.
-   If that's too much, delete the refill/transfer forms and keep the "call us" buttons.
+4. **Turn on the contact form.** Open `assets/main.js` and put the pharmacy's email in `formTo`
+   (e.g. `formTo: "info@healingrx.com",`), then commit and push. The first message sent through the
+   site triggers an email from FormSubmit asking to **Activate** the form. Click it once.
+   Refill and Transfer are **phone-only on purpose**: no patient health info goes through the website
+   (avoids HIPAA issues). The contact form asks people not to include medical details.
 5. **Fix the map pin.** In `index.html` JSON-LD, adjust `geo` latitude/longitude to the exact spot
    (right-click the pharmacy in Google Maps → copy coordinates).
 6. **Add social links** (Facebook/Instagram) to `"sameAs": []` in the JSON-LD on index.html.
