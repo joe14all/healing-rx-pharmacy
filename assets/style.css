@@ -240,3 +240,25 @@ p { margin: 0 0 1em; }
   .mobile-bar a span { display: block; font-size: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Bubble-pack illustration */
+.specialty { align-items: center; }
+.pack-visual { background: #fff; border: 3px solid var(--blue); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); font-family: var(--display); }
+.pack-head, .pack-row { display: grid; grid-template-columns: 52px repeat(7, 1fr); gap: 8px; align-items: center; }
+.pack-head { margin-bottom: 8px; }
+.pack-head span { text-align: center; font-weight: 700; color: #fff; background: var(--blue); border-radius: 6px; padding: 3px 0; font-size: .85rem; }
+.pack-head::before { content: ""; }
+.pack-row { margin-bottom: 8px; }
+.pack-row b { font-size: .8rem; color: var(--red); text-align: right; }
+.pack-row i { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 18%, #eaf1fb 19% 100%); border: 2px solid #c9d6ee; position: relative; }
+.pack-row i::after { content: ""; position: absolute; inset: 28%; border-radius: 40%; background: var(--red); opacity: .85; }
+.pack-row i.done { background: #f3f5f9; border-style: dashed; }
+.pack-row i.done::after { display: none; }
+
+/* Collapse the menu earlier now that there are 6 links */
+@media (max-width: 1020px) {
+  .nav-toggle { display: block; }
+  .nav { display: none; position: absolute; top: 84px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; padding: 12px 20px 20px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
+  .nav.open { display: flex; }
+  .nav .btn { margin: 8px 0 0; }
+}

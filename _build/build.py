@@ -18,7 +18,7 @@ EMBED = f"https://www.google.com/maps?q={MAPS_Q}&output=embed"
 
 LOGO_SVG = """<svg viewBox="0 0 64 52" aria-hidden="true"><line x1="9" y1="6" x2="30" y2="24" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M3 22h48c0 11.5-10 19-24 19S3 33.5 3 22z" fill="currentColor"/><path d="M18 40h18l3.5 7h-25z" fill="currentColor"/><path d="M8 27.5h38" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><path d="M50 3h6v7h7v6h-7v7h-6v-7h-7v-6h7z" fill="#d71920" stroke="#fff" stroke-width="1.6"/></svg>"""
 
-NAV = [("index.html", "Home"), ("services.html", "Services"), ("transfer.html", "Transfer"), ("faq.html", "FAQ"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("services.html", "Services"), ("bubble-packing.html", "Bubble Packing"), ("transfer.html", "Transfer"), ("faq.html", "FAQ"), ("contact.html", "Contact")]
 
 def header(active):
     links = "".join(
@@ -142,6 +142,10 @@ FAQS = [
      "Yes. Stop by during business hours and ask at the counter for a free blood pressure check."),
     ("Do you offer flu and COVID-19 vaccines?",
      "Yes, we offer seasonal flu and COVID-19 vaccines, plus other immunizations. Most insurance plans cover recommended vaccines at no cost to you. Call to check availability."),
+    ("What is bubble packing?",
+     "Bubble packing (also called blister packing) puts your medications into sealed cards, organized by day and time of day. You just pop out the next bubble, so it's easy to see if a dose was taken. It's one of our specialties. Call us to get started."),
+    ("Can you fill my pet's prescription?",
+     "Yes. We fill prescriptions from your veterinarian for dogs, cats and other pets. Ask your vet to send the prescription to us, or bring it in. Many pet medications are the same medicines people take, and they're often more affordable at a pharmacy."),
     ("Where are you located?",
      f"We're at {ADDR}, with on-site parking and wheelchair-accessible entry."),
     ("What are your hours?",
@@ -177,7 +181,7 @@ home = f"""<section class="hero"><div class="container">
   <div>
     <div class="now-open"><span class="no-tag">Now open</span><span class="no-hours">Mon – Fri 9:30 to 5</span></div>
     <h1>Care that feels <span class="accent">personal.</span><br>Prescriptions done right.</h1>
-    <p class="lead">At {NAME} on Ponderosa Dr, our pharmacists take the time to know you. Fast and personalized services: easy transfers, immunizations, delivery, curbside pickup and free consultations.</p>
+    <p class="lead">At {NAME} on Ponderosa Dr, our pharmacists take the time to know you. We specialize in bubble packing, fill pet prescriptions, and offer easy transfers, immunizations, delivery and curbside pickup.</p>
     <div class="hero-actions">
       <a class="btn btn-red" href="refill.html">💊 Request a Refill</a>
       <a class="btn btn-outline" href="transfer.html">Transfer Your Prescription</a>
@@ -206,16 +210,38 @@ home = f"""<section class="hero"><div class="container">
   <div>Accept most<br>insurance</div><div>Medi-Cal<br>accepted</div><div>Medicare<br>accepted</div><div>Discount for<br>cash price</div>
 </div></div></section>
 
-<section class="section"><div class="container">
+<section class="section"><div class="container grid-2 specialty">
+  <div>
+    <span class="eyebrow">Our specialty</span>
+    <h2>Bubble packing, done right</h2>
+    <p style="color:var(--muted)">Taking several medications? We sort them into easy-to-use bubble packs, organized by day and time. Just pop out the next dose.</p>
+    <ul class="checklist">
+      <li><strong>Every dose organized</strong> by date and time of day</li>
+      <li><strong>See at a glance</strong> whether today's dose was taken</li>
+      <li><strong>Ideal for seniors, caregivers</strong> and anyone on several medications</li>
+      <li><strong>Prepared on schedule</strong>, ready for pickup or delivery</li>
+    </ul>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px"><a class="btn btn-red" href="bubble-packing.html">Learn about bubble packing</a><a class="btn btn-outline" href="tel:{TEL}">Call to get started</a></div>
+  </div>
+  <div class="pack-visual" aria-hidden="true">
+    <div class="pack-head"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+    {''.join('<div class="pack-row"><b>' + t + '</b>' + ''.join('<i class="' + ('done' if (n < 3) else '') + '"></i>' for n in range(7)) + '</div>' for t in ['AM','NOON','PM','BED'])}
+  </div>
+</div></section>
+
+<section class="section alt"><div class="container">
   <div class="section-head"><span class="eyebrow">Fast and personalized services</span><h2>Pharmacy services in Camarillo</h2>
-  <p>From everyday prescriptions to medication reviews, our team is here to keep you and your family healthy.</p></div>
+  <p>For you, your family, and your pets. Our team is here to keep everyone healthy.</p></div>
   <div class="grid-3">
+    <div class="card"><div class="ico">🗓️</div><h3>Bubble packing</h3><p>Our specialty. Medications sorted by day and time in easy pop-out packs.</p></div>
+    <div class="card"><div class="ico">🐾</div><h3>Pet prescriptions</h3><p>We fill prescriptions from your vet for dogs, cats and other pets.</p></div>
     <div class="card"><div class="ico">💉</div><h3>Immunizations</h3><p>Flu, COVID-19 and other vaccines. Most insurance plans cover recommended vaccines at no cost to you.</p></div>
     <div class="card"><div class="ico">💬</div><h3>Free consultation</h3><p>Questions about a medication, side effects or an over-the-counter product? Talk to our pharmacist for free.</p></div>
     <div class="card"><div class="ico">📋</div><h3>Medication reviews</h3><p>A one-on-one review of all your medications and supplements to make sure they work safely together.</p></div>
     <div class="card"><div class="ico">🚚</div><h3>Delivery</h3><p>Can't make it in? We deliver prescriptions in Camarillo and nearby areas.</p></div>
     <div class="card"><div class="ico">🚗</div><h3>Curbside pickup</h3><p>Stay in your car. Call us when you arrive and we'll bring your order out.</p></div>
     <div class="card"><div class="ico">❤️</div><h3>Free blood pressure check</h3><p>Stop by any time we're open for a quick, free blood pressure reading.</p></div>
+    <div class="card"><div class="ico">🔁</div><h3>Easy transfer</h3><p>Switching is simple. We contact your old pharmacy and move everything over.</p></div>
   </div>
   <p style="margin-top:28px"><a class="btn btn-outline" href="services.html">See all services →</a></p>
 </div></section>
@@ -263,13 +289,17 @@ home = f"""<section class="hero"><div class="container">
 
 page("index.html",
      f"{NAME} | Local Pharmacy in Camarillo, CA",
-     "Healing Rx Pharmacy in Camarillo, CA (2412 N Ponderosa Dr). Prescription refills and transfers, local delivery, flu & COVID vaccines. Medicare & Medi-Cal accepted. Call (805) 914-5157.",
+     "Healing Rx Pharmacy in Camarillo, CA (2412 N Ponderosa Dr). Bubble packing specialists, pet prescriptions, refills, transfers, delivery and vaccines. Medicare & Medi-Cal accepted. Call (805) 914-5157.",
      home, ld(pharmacy_ld) + ld({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/"}))
 
 # ================= SERVICES =================
 services = [
     ("prescriptions", "💊", "Prescriptions & refills", "Fast, accurate prescription filling. We check every prescription for interactions and explain how to take your medication.",
      ["Refill requests online or by phone", "Most insurance accepted, plus Medi-Cal and Medicare", "Discounted cash prices if you don't have insurance", "We contact your doctor when you need a new prescription"]),
+    ("bubble-packing", "🗓️", "Bubble packing (our specialty)", "Your medications sorted into sealed, pop-out bubble packs organized by day and time of day. It makes it easy to take the right dose and see at a glance whether it was taken.",
+     ["Ideal for seniors, caregivers and anyone on several medications", "Organized by date and time: morning, noon, evening, bedtime", "Prepared on schedule for pickup or delivery", "<a href=\"bubble-packing.html\">Learn more about bubble packing →</a>"]),
+    ("pets", "🐾", "Pet prescriptions", "We fill prescriptions from your veterinarian for dogs, cats and other pets. Many pet medications are the same medicines people take, often at a lower price.",
+     ["Ask your vet to send the prescription to us", "Questions about dosing? Our pharmacist can help", "Pickup, curbside or delivery"]),
     ("transfers", "🔁", "Easy transfer", "Switching pharmacies takes about two minutes. We contact your previous pharmacy and move everything over.",
      ["No need to call your old pharmacy", "We transfer your full medication history", "Works for most prescriptions"]),
     ("vaccines", "💉", "Immunizations", "Protect yourself and your family. Most insurance plans cover recommended vaccines at no cost to you.",
@@ -292,8 +322,8 @@ svc_ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElemen
     {"@type": "ListItem", "position": n + 1, "item": {"@type": "Service", "name": t, "description": d,
      "provider": {"@id": SITE + "/#pharmacy"}, "areaServed": "Camarillo, CA"}} for n, (_, _, t, d, _) in enumerate(services)]}
 page("services.html",
-     f"Pharmacy Services in Camarillo, CA | Refills, Delivery, Vaccines | {NAME}",
-     "Services at Healing Rx Pharmacy, Camarillo: prescription refills and transfers, local delivery, flu and COVID vaccines, medication reviews, blister packs. Medicare & Medi-Cal accepted.",
+     f"Pharmacy Services in Camarillo, CA | Bubble Packing, Pet Meds, Vaccines | {NAME}",
+     "Services at Healing Rx Pharmacy, Camarillo: bubble (blister) packing, pet prescriptions, refills and transfers, delivery, curbside pickup, vaccines and medication reviews. Medicare & Medi-Cal accepted.",
      page_hero("Services", "Our pharmacy services", "Everything you'd expect from your pharmacy, plus the extra time and care you get from an independent one.")
      + f'<section class="section"><div class="container"><div class="grid-2">{svc_cards}</div>'
      + '<p class="notice" style="margin-top:28px">Not sure if we can help? Call us. If we can\'t treat it, we\'ll point you to the right place.</p></div></section>'
@@ -320,7 +350,9 @@ refill = page_hero("Refill a Prescription", "Request a refill", "Send us your pr
     </div>
     <div class="form-row">
       <div class="field"><label for="r-pickup">Pickup or delivery?</label>
-        <select id="r-pickup" name="pickup_or_delivery"><option>Pickup at the pharmacy</option><option>Delivery (we'll confirm your address)</option></select></div>
+        <select id="r-pickup" name="pickup_or_delivery"><option>Pickup at the pharmacy</option><option>Delivery (we'll confirm your address)</option><option>Curbside pickup</option></select></div>
+      <div class="field"><label for="r-for">Prescription is for</label>
+        <select id="r-for" name="prescription_for"><option>Myself</option><option>A family member</option><option>My pet</option></select></div>
     </div>
     <div class="form-row">
       <div class="field"><label for="r-when">When do you need it?</label>
@@ -389,6 +421,56 @@ page("transfer.html", f"Transfer Your Prescription to {NAME} | Camarillo, CA",
      "Switch pharmacies easily. Transfer your prescriptions to Healing Rx Pharmacy in Camarillo, CA. We contact your old pharmacy for you. Free and fast.",
      transfer, crumbs("Transfer", "transfer.html"))
 
+# ================= BUBBLE PACKING =================
+bp_faq = [FAQS[i] for i, (q, _) in enumerate(FAQS) if q.startswith("What is bubble packing")]
+bp_ld = {"@context": "https://schema.org", "@type": "Service", "name": "Bubble packing (blister packaging) for medications",
+         "serviceType": "Medication blister packaging", "provider": {"@id": SITE + "/#pharmacy"}, "areaServed": "Camarillo, CA",
+         "description": "Medications organized into sealed bubble packs by day and time of day, for seniors, caregivers and anyone on several medications."}
+bubble = page_hero("Bubble Packing", "Bubble packing in Camarillo", "Our specialty: all your medications organized by day and time in easy pop-out packs, so you never have to wonder whether you took your dose.") + f"""
+<section class="section"><div class="container grid-2 specialty">
+  <div>
+    <h2>What is bubble packing?</h2>
+    <p style="color:var(--muted)">Bubble packing (also called blister packing) puts each dose of your medications into its own sealed bubble on a card, organized by day and time of day. Instead of opening several bottles, you just pop out the next bubble.</p>
+    <ul class="checklist">
+      <li><strong>Fewer missed or doubled doses:</strong> an empty bubble means the dose was taken</li>
+      <li><strong>No more sorting pills</strong> into weekly organizers</li>
+      <li><strong>Peace of mind for caregivers</strong>, who can check at a glance</li>
+      <li><strong>Every pack checked by a pharmacist</strong> before it leaves the pharmacy</li>
+    </ul>
+  </div>
+  <div class="pack-visual" aria-hidden="true">
+    <div class="pack-head"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+    {{''.join('<div class="pack-row"><b>' + t + '</b>' + ''.join('<i class="' + ('done' if (n < 3) else '') + '"></i>' for n in range(7)) + '</div>' for t in ['AM','NOON','PM','BED'])}}
+  </div>
+</div></section>
+
+<section class="section alt"><div class="container grid-2">
+  <div>
+    <span class="eyebrow">Who it's for</span>
+    <h2>Is bubble packing right for you?</h2>
+    <ul class="checklist">
+      <li>You take <strong>several medications</strong> at different times of day</li>
+      <li>You or a loved one <strong>sometimes forget</strong> whether a dose was taken</li>
+      <li>You're a <strong>caregiver</strong> managing medications for a parent or family member</li>
+      <li>You have trouble <strong>opening bottles</strong> or reading small labels</li>
+      <li>You're coming home from the <strong>hospital</strong> with new medications</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Getting started is easy</h3>
+    <ol class="steps" style="margin-top:18px">
+      <li><strong>Call or visit us</strong><span>Tell us you'd like bubble packing. Already at another pharmacy? We'll transfer your prescriptions.</span></li>
+      <li><strong>We review your medications</strong><span>Our pharmacist goes over everything you take and sets up your schedule.</span></li>
+      <li><strong>Pick up or get it delivered</strong><span>Your packs are prepared on schedule, ready when you need them.</span></li>
+    </ol>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-red" href="tel:{TEL}">📞 Call {PHONE}</a><a class="btn btn-outline" href="transfer.html">Transfer prescriptions</a></div>
+  </div>
+</div></section>
+{CTA}"""
+page("bubble-packing.html", f"Bubble Packing (Blister Packs) in Camarillo, CA | {NAME}",
+     "Healing Rx Pharmacy in Camarillo specializes in bubble packing: medications organized by day and time in easy pop-out blister packs. Ideal for seniors and caregivers. Call (805) 914-5157.",
+     bubble, ld(bp_ld) + crumbs("Bubble Packing", "bubble-packing.html"))
+
 # ================= FAQ =================
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]}
@@ -419,7 +501,7 @@ contact = page_hero("Contact", "Contact &amp; directions", f"Visit us at {ADDR},
       <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
       <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
     </div>
-    <div class="field"><label for="c-topic">Topic</label><select id="c-topic" name="topic"><option>General question</option><option>Product availability</option><option>Vaccine appointment</option><option>Delivery</option><option>Medication review</option><option>Free consultation</option><option>Feedback</option></select></div>
+    <div class="field"><label for="c-topic">Topic</label><select id="c-topic" name="topic"><option>General question</option><option>Product availability</option><option>Vaccine appointment</option><option>Bubble packing</option><option>Pet prescription</option><option>Delivery</option><option>Medication review</option><option>Free consultation</option><option>Feedback</option></select></div>
     <div class="field"><label for="c-msg">Message <span class="req">*</span></label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
     <button class="btn btn-red" type="submit">Send message</button>
     <div class="form-msg" role="status" aria-live="polite"></div>
@@ -435,7 +517,7 @@ page("404.html", f"Page not found | {NAME}", "Page not found.",
      '<meta name="robots" content="noindex">\n')
 
 # ================= sitemap / robots / favicon =================
-pages = ["", "services.html", "refill.html", "transfer.html", "faq.html", "contact.html"]
+pages = ["", "services.html", "bubble-packing.html", "refill.html", "transfer.html", "faq.html", "contact.html"]
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for p in pages:
