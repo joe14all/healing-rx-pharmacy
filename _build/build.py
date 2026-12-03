@@ -406,7 +406,7 @@ bubble = page_hero("Bubble Packing", "Bubble packing in Camarillo", "Our special
   </div>
   <div class="pack-visual" aria-hidden="true">
     <div class="pack-head"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
-    {{''.join('<div class="pack-row"><b>' + t + '</b>' + ''.join('<i class="' + ('done' if (n < 3) else '') + '"></i>' for n in range(7)) + '</div>' for t in ['AM','NOON','PM','BED'])}}
+    {''.join('<div class="pack-row"><b>' + t + '</b>' + ''.join('<i class="' + ('done' if (n < 3) else '') + '"></i>' for n in range(7)) + '</div>' for t in ['AM','NOON','PM','BED'])}
   </div>
 </div></section>
 
