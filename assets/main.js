@@ -24,7 +24,7 @@ const PHARMACY = {
   //   - a Formspree endpoint, e.g. "https://formspree.io/f/abcdwxyz".
   // Left empty, the form politely asks visitors to call instead.
   // (Refill/transfer are phone-only on purpose: no health info goes through the site.)
-  formTo: "",
+  formTo: "Healingrxpharmacy@gmail.com",
 };
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
