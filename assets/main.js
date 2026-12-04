@@ -137,6 +137,12 @@ function initForms() {
         const url = viaEmail ? `https://formsubmit.co/ajax/${encodeURIComponent(PHARMACY.formTo)}` : PHARMACY.formTo;
         const res = await fetch(url, { method: "POST", body: data, headers: { Accept: "application/json" } });
         const json = await res.json().catch(() => ({}));
+        if (/activat/i.test(json.message || "")) {
+          // FormSubmit is waiting for the pharmacy to click "Activate" in its inbox.
+          msg.className = "form-msg err";
+          msg.innerHTML = `Our online form is almost ready but can't send messages yet. Please call us at <a href="tel:${PHARMACY.phone.replace(/\D/g, "")}">${PHARMACY.phone}</a>. Thank you!`;
+          return;
+        }
         if (!res.ok || json.success === false || json.success === "false") throw new Error(json.message || "send failed");
         form.reset();
         msg.className = "form-msg ok";
