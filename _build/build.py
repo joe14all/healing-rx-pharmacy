@@ -126,6 +126,10 @@ CTA = f"""<section class="section"><div class="container"><div class="cta-band">
 
 # ---------------- FAQ data (shared by home snippet + faq page + schema) ----------------
 FAQS = [
+    ("Are you accepting new customers?",
+     "Yes! Healing Rx is accepting new customers. Call us or stop by, and we'll transfer your prescriptions from your current pharmacy for you."),
+    ("Do you accept referrals?",
+     "Yes, we welcome referrals from doctors, clinics, home health agencies, caregivers, and friends and family. Call us at (805) 914-5157 and we'll take it from there."),
     ("How do I transfer my prescriptions to Healing Rx Pharmacy?",
      "Call us or stop by with your name, date of birth and your current pharmacy's name and phone number. We contact your old pharmacy and handle the rest. You don't need to call them yourself."),
     ("How do I refill a prescription?",
@@ -180,6 +184,7 @@ pharmacy_ld = {
 home = f"""<section class="hero"><div class="container">
   <div>
     <div class="now-open"><span class="no-tag">Now open</span><span class="no-hours">Mon – Fri 9:30 to 5</span></div>
+    <div class="welcome-line"><span>✓ Accepting new customers</span><span>✓ Referrals welcome</span></div>
     <h1>Care that feels <span class="accent">personal.</span><br>Prescriptions done right.</h1>
     <p class="lead">At {NAME} on Ponderosa Dr, our pharmacists take the time to know you. We specialize in bubble packing, fill pet prescriptions, and offer easy transfers, immunizations, delivery and curbside pickup.</p>
     <div class="hero-actions">
@@ -285,11 +290,25 @@ home = f"""<section class="hero"><div class="container">
   <div class="faq">{faq_html(FAQS[:4])}</div>
   <p><a href="faq.html">More questions →</a></p>
 </div></section>
+<section class="section welcome-sec"><div class="container grid-2 welcome-grid">
+  <div class="card welcome-card">
+    <div class="ico">🤝</div>
+    <h2>New customers welcome</h2>
+    <p>Healing Rx is accepting new customers. Switching takes one phone call: we contact your current pharmacy and move everything over for you.</p>
+    <a class="btn btn-red" href="transfer.html">Switch to Healing Rx</a>
+  </div>
+  <div class="card welcome-card">
+    <div class="ico">📨</div>
+    <h2>Referrals welcome</h2>
+    <p>Doctors, clinics, home health agencies, caregivers, friends and family: we welcome your referrals. Send your patients and loved ones our way and we'll take great care of them.</p>
+    <a class="btn btn-outline" href="tel:{TEL}">📞 Call {PHONE}</a>
+  </div>
+</div></section>
 {CTA}"""
 
 page("index.html",
      f"{NAME} | Local Pharmacy in Camarillo, CA",
-     "Healing Rx Pharmacy in Camarillo, CA (2412 N Ponderosa Dr). Bubble packing specialists, pet prescriptions, refills, transfers, delivery and vaccines. Medicare & Medi-Cal accepted. Call (805) 914-5157.",
+     "Healing Rx Pharmacy in Camarillo, CA (2412 N Ponderosa Dr). Now accepting new customers. Bubble packing specialists, pet prescriptions, refills, transfers, delivery and vaccines. Medicare & Medi-Cal accepted. Call (805) 914-5157.",
      home, ld(pharmacy_ld) + ld({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/"}))
 
 # ================= SERVICES =================
@@ -468,7 +487,7 @@ contact = page_hero("Contact", "Contact &amp; directions", f"Visit us at {ADDR},
       <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
       <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
     </div>
-    <div class="field"><label for="c-topic">Topic</label><select id="c-topic" name="topic"><option>General question</option><option>Product availability</option><option>Vaccine appointment</option><option>Bubble packing</option><option>Pet prescription</option><option>Delivery</option><option>Medication review</option><option>Free consultation</option><option>Feedback</option></select></div>
+    <div class="field"><label for="c-topic">Topic</label><select id="c-topic" name="topic"><option>General question</option><option>New customer</option><option>Referral</option><option>Product availability</option><option>Vaccine appointment</option><option>Bubble packing</option><option>Pet prescription</option><option>Delivery</option><option>Medication review</option><option>Free consultation</option><option>Feedback</option></select></div>
     <div class="field"><label for="c-msg">Message <span class="req">*</span></label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
     <button class="btn btn-red" type="submit">Send message</button>
     <div class="form-msg" role="status" aria-live="polite"></div>
