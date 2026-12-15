@@ -131,7 +131,11 @@ function initForms() {
       btn.textContent = "Sending…";
       try {
         const data = new FormData(form);
-        data.append("_subject", `Healing Rx website: ${form.dataset.form}`);
+        // Unique subject per message so Gmail doesn't group them into one thread
+        const who = (data.get("name") || "").toString().trim() || "Website visitor";
+        const topic = (data.get("topic") || form.dataset.form).toString().trim();
+        const when = new Date().toLocaleString("en-US", { timeZone: PHARMACY.timezone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+        data.append("_subject", `${topic} – ${who} (${when})`);
         const viaEmail = PHARMACY.formTo.includes("@");
         if (viaEmail) { data.append("_template", "table"); data.append("_captcha", "false"); }
         const url = viaEmail ? `https://formsubmit.co/ajax/${encodeURIComponent(PHARMACY.formTo)}` : PHARMACY.formTo;
