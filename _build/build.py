@@ -1,9 +1,9 @@
-import json, os, sys
+import json, os, re, sys
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://www.healingrxcamarillo.com"  # placeholder domain — change when bought
+SITE = "https://healingrxpharmacy.com"
 NAME = "Healing Rx Pharmacy"
-PREVIEW = True  # True = draft preview (hidden from Google). Set False at real launch, then rebuild.
+PREVIEW = False  # True = draft preview (hidden from Google). Set False at real launch, then rebuild.
 PHONE = "(805) 914-5157"
 TEL = "+18059145157"
 STREET = "2412 N Ponderosa Dr, Suite B106"
@@ -65,7 +65,7 @@ FOOTER = f"""<footer class="site-footer"><div class="container">
 <script src="assets/main.js" defer></script>"""
 
 def page(file, title, desc, body, extra_head=""):
-    url = SITE + "/" + ("" if file == "index.html" else file)
+    url = SITE + "/" + ("" if file == "index.html" else file.removesuffix(".html"))
     html = f"""<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -102,6 +102,10 @@ def page(file, title, desc, body, extra_head=""):
 </body>
 </html>
 """
+    # Clean, root-relative links (Cloudflare serves /services for services.html)
+    html = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: 'href="/' + (m.group(1) or '') + '"', html)
+    html = re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', r'href="/\1\2"', html)
+    html = html.replace('src="assets/', 'src="/assets/').replace('href="assets/', 'href="/assets/')
     with open(os.path.join(OUT, file), "w") as f:
         f.write(html)
 
@@ -111,7 +115,7 @@ def ld(obj):
 def crumbs(name, file):
     return ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": name, "item": f"{SITE}/{file}"}]})
+        {"@type": "ListItem", "position": 2, "name": name, "item": f"{SITE}/{file.removesuffix('.html')}"}]})
 
 def page_hero(crumb, h1, sub):
     return f"""<section class="page-hero"><div class="container">
@@ -507,7 +511,7 @@ pages = ["", "services.html", "bubble-packing.html", "refill.html", "transfer.ht
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for p in pages:
-        f.write(f"  <url><loc>{SITE}/{p}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == '' else '0.8'}</priority></url>\n")
+        f.write(f"  <url><loc>{SITE}/{p.removesuffix('.html')}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == '' else '0.8'}</priority></url>\n")
     f.write("</urlset>\n")
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")

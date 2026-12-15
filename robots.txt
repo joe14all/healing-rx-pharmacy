@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.healingrxcamarillo.com/sitemap.xml
+Sitemap: https://healingrxpharmacy.com/sitemap.xml
