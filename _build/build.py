@@ -62,7 +62,7 @@ FOOTER = f"""<footer class="site-footer"><div class="container">
   <a href="refill.html"><span>💊</span>Refill</a>
   <a href="{MAPS}" target="_blank" rel="noopener"><span>📍</span>Directions</a>
 </nav>
-<script src="assets/main.js" defer></script>"""
+<script src="assets/main.js?v=3" defer></script>"""
 
 def page(file, title, desc, body, extra_head=""):
     url = SITE + "/" + ("" if file == "index.html" else file.removesuffix(".html"))
@@ -91,7 +91,7 @@ def page(file, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 {extra_head}</head>
 <body>
 {header(file)}
